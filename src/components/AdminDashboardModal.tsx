@@ -711,7 +711,7 @@ export const AdminDashboardModal: React.FC = () => {
                           id: `proj_${Date.now()}`,
                           name: 'New Project',
                           category: 'Immersive Web',
-                          image: 'https://images.unsplash.com/photo-1720962158789-9389a4f399da?w=1600&q=80',
+                          image: '/src/assets/images/trades_project_proof_1795719552482.jpg',
                           description: 'Project description here...',
                           year: '2025',
                           link: 'https://interwebs41.com',

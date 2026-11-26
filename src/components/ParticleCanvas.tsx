@@ -4,7 +4,7 @@ import { ThemeMode } from '../types';
 
 interface ParticleCanvasProps {
   theme: ThemeMode;
-  scrollProgress: number;
+  scrollProgressRef: React.MutableRefObject<number>;
 }
 
 const VERTEX_SHADER = `
@@ -110,7 +110,7 @@ const VERTEX_SHADER = `
       vAlpha = (0.28 + aSize * 0.12 + min(vel, 2.0) * 0.04) * centerAlphaFactor;
 
       vec4 mv = modelViewMatrix * vec4(pos, 1.0);
-      gl_PointSize = clamp(aSize * uPointSize * centerSizeFactor * (68.0 / -mv.z), 0.6, 18.0);
+      gl_PointSize = clamp(aSize * uPointSize * centerSizeFactor * (68.0 / -mv.z), 0.6, 16.0);
       gl_Position = projectionMatrix * mv;
   }
 `;
@@ -126,17 +126,46 @@ const FRAGMENT_SHADER = `
   }
 `;
 
-export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme, scrollProgress }) => {
+export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme, scrollProgressRef }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const themeRef = useRef<ThemeMode>(theme);
+  const materialRef = useRef<THREE.ShaderMaterial | null>(null);
+
+  useEffect(() => {
+    themeRef.current = theme;
+    if (materialRef.current) {
+      materialRef.current.blending = theme === 'dark' ? THREE.AdditiveBlending : THREE.NormalBlending;
+      materialRef.current.needsUpdate = true;
+    }
+  }, [theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const N = window.innerWidth < 769 ? 3000 : 5500;
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (prefersReducedMotion || connection?.saveData) {
+      return;
+    }
+
+    const isMobile = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
+    const N = isMobile ? 450 : 3200;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: false,
+        alpha: true,
+        powerPreference: isMobile ? 'low-power' : 'high-performance',
+      });
+    } catch {
+      return;
+    }
+
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
 
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(0, 0, 7);
@@ -157,8 +186,9 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme, scrollPro
     geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
     geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
 
-    const colorA = theme === 'dark' ? new THREE.Color(0.23, 0.51, 0.96) : new THREE.Color(0.15, 0.39, 0.92);
-    const colorB = theme === 'dark' ? new THREE.Color(0.0, 0.72, 0.98) : new THREE.Color(0.2, 0.5, 0.85);
+    const isDarkInit = themeRef.current === 'dark';
+    const colorA = isDarkInit ? new THREE.Color(0.23, 0.51, 0.96) : new THREE.Color(0.15, 0.39, 0.92);
+    const colorB = isDarkInit ? new THREE.Color(0.0, 0.72, 0.98) : new THREE.Color(0.2, 0.5, 0.85);
 
     const material = new THREE.ShaderMaterial({
       vertexShader: VERTEX_SHADER,
@@ -170,16 +200,17 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme, scrollPro
         uMix: { value: 0 },
         uTime: { value: 0 },
         uMouse: { value: new THREE.Vector3(100, 100, 100) },
-        uMouseRadius: { value: 4.5 },
-        uPointSize: { value: 0.95 },
+        uMouseRadius: { value: isMobile ? 0 : 4.5 },
+        uPointSize: { value: isMobile ? 1.15 : 0.95 },
         uColorA: { value: colorA },
         uColorB: { value: colorB },
         uScrollVel: { value: 0 },
       },
       transparent: true,
       depthWrite: false,
-      blending: theme === 'dark' ? THREE.AdditiveBlending : THREE.NormalBlending,
+      blending: isDarkInit ? THREE.AdditiveBlending : THREE.NormalBlending,
     });
+    materialRef.current = material;
 
     const points = new THREE.Points(geo, material);
     points.frustumCulled = false;
@@ -196,13 +227,17 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme, scrollPro
     };
 
     const handleResize = () => {
+      const mobileNow = window.innerWidth < 768;
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(mobileNow ? 1 : Math.min(window.devicePixelRatio, 1.5));
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('resize', handleResize);
+    if (!isMobile) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
+    window.addEventListener('resize', handleResize, { passive: true });
 
     const keyframes = [
       { s: 0.00, f: 0, z: 7,   r: 0.23, g: 0.51, b: 0.96 },
@@ -213,7 +248,10 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme, scrollPro
       { s: 1.00, f: 5, z: 6,   r: 0.23, g: 0.51, b: 0.96 },
     ];
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isDisposed = false;
+    let lastRenderTime = 0;
+    const minFrameMs = isMobile ? 33 : 0; // Cap mobile at ~30 FPS for crisp battery & scroll speed
 
     const getState = (s: number) => {
       let i = 0;
@@ -232,17 +270,23 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme, scrollPro
 
     let targetCamZ = 7;
 
-    const render = () => {
+    const render = (now: number) => {
+      if (isDisposed) return;
       animationFrameId = requestAnimationFrame(render);
-      const time = performance.now() * 0.001;
-      const state = getState(scrollProgress);
+
+      if (document.hidden) return;
+      if (minFrameMs > 0 && now - lastRenderTime < minFrameMs) return;
+      lastRenderTime = now;
+
+      const time = now * 0.001;
+      const state = getState(scrollProgressRef.current);
 
       material.uniforms.uFormA.value = state.fA;
       material.uniforms.uFormB.value = state.fB;
       material.uniforms.uMix.value = state.mix;
       material.uniforms.uTime.value = time;
 
-      if (theme === 'dark') {
+      if (themeRef.current === 'dark') {
         material.uniforms.uColorA.value.setRGB(state.rA, state.gA, state.bA);
         material.uniforms.uColorB.value.setRGB(state.rB, state.gB, state.bB);
       } else {
@@ -250,17 +294,17 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme, scrollPro
         material.uniforms.uColorB.value.setRGB(state.rB * 0.6, state.gB * 0.6, state.bB * 0.6);
       }
 
-      // Unproject mouse NDC
-      rayVec.set(mouseNDC.x, mouseNDC.y, 0.5).unproject(camera);
-      dirVec.copy(rayVec).sub(camera.position).normalize();
-      const dist = -camera.position.z / dirVec.z;
-      mouse3D.copy(camera.position).addScaledVector(dirVec, dist);
-      material.uniforms.uMouse.value.lerp(mouse3D, 0.05);
+      if (!isMobile) {
+        rayVec.set(mouseNDC.x, mouseNDC.y, 0.5).unproject(camera);
+        dirVec.copy(rayVec).sub(camera.position).normalize();
+        const dist = -camera.position.z / dirVec.z;
+        mouse3D.copy(camera.position).addScaledVector(dirVec, dist);
+        material.uniforms.uMouse.value.lerp(mouse3D, 0.05);
+      }
 
-      // Camera motion & parallax
       targetCamZ += (state.z - targetCamZ) * 0.04;
-      const mx = Math.max(-1, Math.min(1, mouseNDC.x));
-      const my = Math.max(-1, Math.min(1, mouseNDC.y));
+      const mx = isMobile ? 0 : Math.max(-1, Math.min(1, mouseNDC.x));
+      const my = isMobile ? 0 : Math.max(-1, Math.min(1, mouseNDC.y));
       camera.position.x += (mx * 0.35 - camera.position.x) * 0.02;
       camera.position.y += (my * 0.25 - camera.position.y) * 0.02;
       camera.position.z += (targetCamZ - camera.position.z) * 0.04;
@@ -269,20 +313,24 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme, scrollPro
       renderer.render(scene, camera);
     };
 
-    render();
+    animationFrameId = requestAnimationFrame(render);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
+      isDisposed = true;
+      materialRef.current = null;
+      if (!isMobile) {
+        window.removeEventListener('mousemove', handleMouseMove);
+      }
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
       geo.dispose();
       material.dispose();
       renderer.dispose();
     };
-  }, [theme, scrollProgress]);
+  }, [scrollProgressRef]);
 
   return (
-    <div className="canvas-wrap">
+    <div className="canvas-wrap" aria-hidden="true">
       <canvas ref={canvasRef} />
     </div>
   );

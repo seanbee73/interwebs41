@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { ThemeMode } from './types';
 import { SiteContentProvider } from './context/SiteContentContext';
@@ -17,38 +17,48 @@ import { AdminDashboardModal } from './components/AdminDashboardModal';
 
 function MainLayout() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const scrollProgressRef = useRef<number>(0);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
   const [prefilledService, setPrefilledService] = useState<string>('');
   const [prefilledBudget, setPrefilledBudget] = useState<string>('');
 
-  // Lenis smooth scroll & scroll progress tracking
+  // Ref-based scroll tracking (zero React re-renders on scroll) & desktop-only Lenis
   useEffect(() => {
-    const lenis = new Lenis({
-      lerp: 0.1,
-      smoothWheel: true,
-    });
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let animationFrameId: number;
+    let lenis: Lenis | null = null;
+    let animationFrameId = 0;
 
-    function raf(time: number) {
-      lenis.raf(time);
+    if (!isCoarsePointer && !prefersReducedMotion) {
+      lenis = new Lenis({
+        lerp: 0.1,
+        smoothWheel: true,
+      });
+
+      const raf = (time: number) => {
+        lenis?.raf(time);
+        animationFrameId = requestAnimationFrame(raf);
+      };
       animationFrameId = requestAnimationFrame(raf);
     }
-
-    animationFrameId = requestAnimationFrame(raf);
 
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = totalHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / totalHeight)) : 0;
-      setScrollProgress(progress);
+      scrollProgressRef.current = progress;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
       window.removeEventListener('scroll', handleScroll);
-      lenis.destroy();
+      lenis?.destroy();
     };
   }, []);
 
@@ -69,25 +79,34 @@ function MainLayout() {
   };
 
   const handleSelectPackage = (packageName: string, estimatedPrice: number) => {
-    setPrefilledService(`Package: ${packageName}`);
-    setPrefilledBudget(`$${estimatedPrice}`);
+    setPrefilledService(packageName);
+    if (estimatedPrice === 299) {
+      setPrefilledBudget('$299 / month (Retainer)');
+    } else if (estimatedPrice >= 5000) {
+      setPrefilledBudget('$5,000+');
+    } else if (estimatedPrice >= 2500) {
+      setPrefilledBudget('$2,500 to $5,000');
+    } else {
+      setPrefilledBudget('$1,000 - $2,500');
+    }
   };
 
   return (
     <div className="relative min-h-screen selection:bg-[var(--accent)] selection:text-[#060606]">
       {/* Scroll Progress Bar at top */}
       <div
+        ref={progressBarRef}
         className="scroll-progress"
-        style={{ transform: `scaleX(${scrollProgress})` }}
+        style={{ transform: 'scaleX(0)' }}
       />
 
-      {/* Grain texture overlay */}
+      {/* Grain texture overlay (disabled on mobile via CSS) */}
       <div className="grain" />
 
       {/* Three.js Morphing Particle Canvas */}
-      <ParticleCanvas theme={theme} scrollProgress={scrollProgress} />
+      <ParticleCanvas theme={theme} scrollProgressRef={scrollProgressRef} />
 
-      {/* Glowing Cursor Trail Effect */}
+      {/* Glowing Cursor Trail Effect (desktop only) */}
       <CursorTrail theme={theme} />
 
       {/* Fixed Navigation Bar */}
@@ -98,7 +117,7 @@ function MainLayout() {
         <Hero />
         <Manifesto />
         <Services />
-        <WorkGrid />
+        <WorkGrid onBookSimilar={handleSelectPackage} />
         <Process />
         <Pricing onSelectPackage={handleSelectPackage} />
         <ContactSection initialService={prefilledService} initialBudget={prefilledBudget} />

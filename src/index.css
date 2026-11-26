@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --bg: #07090E;
@@ -297,7 +298,23 @@ html.light h1, html.light h2, html.light h3, html.light .section-title {
   paint-order: stroke fill;
 }
 
-/* Reduced Motion */
+/* Reduced Motion & Mobile Performance */
+@media (max-width: 767px) {
+  .grain {
+    display: none;
+  }
+  .glass-card,
+  .glass-panel,
+  .hero-glass-panel {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .hero-glass-panel p,
+  .text-stroke-subtle {
+    -webkit-text-stroke: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

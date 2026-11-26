@@ -125,7 +125,7 @@ export const Services: React.FC = () => {
         Core Services
       </h2>
       <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-2xl font-light mb-12">
-        Next‑Generation AI Websites Crafted to Grow Your Business and Captivate Your Audience.
+        High-Converting Websites Built to Book More Calls &amp; Appointments.
       </p>
 
       {/* Services Grid */}

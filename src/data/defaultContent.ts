@@ -2,22 +2,22 @@ import { SiteContent } from '../types';
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   hero: {
-    studioBadge: 'AI Web Development Studio',
+    studioBadge: 'Conversion-First Web Studio',
     title: 'InterWebs41',
-    subtitle: 'Lightning Fast Website Development. Deploy Your Website In DAYS, NOT Weeks Or Months!',
-    primaryCtaText: 'Start Your Project',
-    secondaryCtaText: 'Explore Capabilities'
+    subtitle: 'Websites Built to Turn Local Visitors Into Booked Appointments & Phone Calls — Launched in 7 Days.',
+    primaryCtaText: 'Book a Discovery Call',
+    secondaryCtaText: 'Book a Discovery Call'
   },
   contactInfo: {
     email: 'interwebs41@gmail.com',
-    phone: '850-361-8984',
-    address: 'Pensacola, FL / Remote Worldwide',
-    location: 'Pensacola, Florida, USA'
+    phone: '647-894-6964',
+    address: 'Toronto, Ontario / Remote Worldwide',
+    location: 'Toronto, Ontario, Canada'
   },
   manifesto: {
     badge: 'Our Philosophy',
     title: 'We build high-performance, immersive web experiences that convert.',
-    paragraph1: 'At InterWebs41, we fuse cutting-edge AI architecture with highly interactive visual craft and responsive performance to build digital assets that stand out in crowded markets.',
+    paragraph1: 'At InterWebs41, we combine conversion-focused strategy with highly interactive visual craft and fast mobile performance to build websites that drive booked appointments, phone calls, and steady local growth.',
     paragraph2: 'Every line of code, animation, and UI element is engineered to deliver measurable business impact, lightning fast loading speeds, and unforgettable user engagement.'
   },
   metrics: [
@@ -87,69 +87,97 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   projects: [
     {
       id: 'neural-canvas',
-      name: 'Hair Design',
-      category: 'Immersive Web',
+      name: 'Bayview Hair Design',
+      category: 'Hair & Beauty',
       image: 'https://ik.imagekit.io/kevfun/Screenshot%202026-09-02%20115849.jpg',
       description: 'A modern, fully responsive website for Bayview Mall Creative Hair Dsn featuring a service showcase, interactive booking flow, and an elegant, mobile-friendly design.',
       year: '2026',
       link: 'https://bayviewmalldsn.netlify.app/',
-      tags: ['WebGL', 'Three.js', 'Shader Programming', 'Interactive']
+      outcome: 'Mobile Service Menu & Interactive Booking',
+      tags: ['Dynamic Filtering', 'Real-time Search', 'Booked Appointments']
     },
     {
       id: 'prism-experience',
-      name: 'Salon',
-      category: 'Brand Experience',
+      name: 'RK Salon',
+      category: 'Salon & Studio',
       image: 'https://ik.imagekit.io/kevfun/Screenshot%202026-09-02%20135011.jpg',
       description: 'A modern, fully responsive website for RK Salon featuring a service showcase, interactive booking flow, and an elegant, mobile-friendly design.',
       year: '2026',
       link: 'https://rk-salon.netlify.app/',
-      tags: ['UI/UX Design', 'Brand Identity', 'Creative Direction']
+      outcome: 'Direct Client Booking Flow & Brand Showcase',
+      tags: ['UI/UX Design', 'Brand Identity', 'Appointment Funnel']
+    },
+    {
+      id: 'trades-demo',
+      name: 'Northline Plumbing & HVAC',
+      category: 'Trades & Home Services',
+      image: '/src/assets/images/trades_project_proof_1795719552482.jpg',
+      description: 'Week 1 trades demo built to capture emergency service calls, quote requests, and same-week bookings from mobile searchers. Features click-to-call actions, service coverage breakdown, and Launch in 7 Days architecture.',
+      year: '2026',
+      link: '#contact',
+      outcome: '+42% Booked Service Calls · Launch in 7 Days',
+      tags: ['Click-to-Call Mobile', 'Quote Request Funnel', 'Basic Tier Demo ($1,000)']
+    },
+    {
+      id: 'restaurant-demo',
+      name: 'Harbor & Oak Bistro',
+      category: 'Restaurants & Hospitality',
+      image: '/src/assets/images/restaurant_project_proof_1795719552823.jpg',
+      description: 'Week 1 restaurant demo built around instant mobile menu browsing, table reservation bookings, and private dining calls. Designed to convert local map and search traffic into seated guests within 7 days.',
+      year: '2026',
+      link: '#contact',
+      outcome: '+55% Table Reservations · Launch in 7 Days',
+      tags: ['Table Booking Flow', 'Mobile Menu & Hours', 'Basic Tier Demo ($1,000)']
     }
   ],
   pricing: [
     {
       id: 'essentials',
-      title: 'Basic Web Design Packages',
-      subtitle: 'Perfect for individuals, new startups, or small businesses with tight budgets who simply need a straightforward, informative online presence.',
+      title: 'Basic Web Design Package',
+      subtitle: 'Launch in 7 Days — Perfect for local businesses, trades, restaurants, and startups ready to turn visitors into booked appointments and calls.',
       price: 'from $1,000',
+      isPopular: true,
+      badgeLabel: 'Start Here · Launch in 7 Days',
       features: [
-        'Design & Customization - A simple layout with minor customization. Mobile responsive layout.',
-        'Scope & Pages - Covers key pages like Home, About Us, Services, and Contact) usually around 5 pages.',
-        'Core Features - Essential elements like basic contact forms, simple photo galleries, and links to social media profiles. Basic SEO capabilities & metadata setup.',
-        'Revisions - Includes up to 3 rounds of design changes.'
+        'Design & Customization – A clean, conversion-focused layout with custom brand styling. Fully mobile responsive.',
+        'Scope & Pages – Covers key pages (Home, About Us, Services, and Contact), usually around 5 pages.',
+        'Core Features – Essential elements like booking & contact forms, photo galleries, click-to-call buttons, and links to social profiles. Basic SEO & metadata setup.',
+        'Revisions – Includes up to 3 rounds of design changes.'
       ]
     },
     {
       id: 'classic',
-      title: 'Standard Web Design Packages',
-      subtitle: 'Best For  - Small to medium-sized businesses, professional bloggers, and independent service providers who want a stronger, more polished online brand presence.',
+      title: 'Standard Web Design Package',
+      subtitle: 'Best For – Growing businesses, multi-service providers, and owners who want an online shop or stronger search ranking.',
       price: 'from $2,500',
-      isPopular: true,
+      badgeLabel: 'Upsell · Shop & SEO Growth',
       features: [
-        'Design & Customization - Provides more design flexibility to give the site a unique look, often including a fully custom-designed homepage.',
-        'Scope & Pages - Covers more pages than a basic package (usually upto 10 pages)',
-        'Core Features - Builds on the basics by adding a blog, Responsive Web Design (RWD) with mobile flexibility layout, improved SEO features and simple e-commerce capabilities for selling a small number of products.',
-        'Revisions - Includes up to 5 rounds of design changes. Options for ongoing monthly maintenance.',
-        'Comprehensive search engine indexing & performance optimization.'
+        'Design & Customization – Provides greater design flexibility to give the site a unique look, including a fully custom-designed homepage.',
+        'Scope & Pages – Covers more pages than a basic package (usually up to 10 pages).',
+        'Core Features – Builds on the basics by adding a blog, Responsive Web Design (RWD) mobile layout, improved SEO features, and simple e-commerce capabilities for selling products online.',
+        'Revisions – Includes up to 5 rounds of design changes. Options for ongoing monthly maintenance.',
+        'Search & Speed – Comprehensive search engine indexing & performance optimization.'
       ]
     },
     {
       id: 'bespoke',
-      title: 'Premium Web Design Packages',
-      subtitle: 'Best For - Established businesses, large organizations, or brands with highly competitive online goals and the budget to invest in a top-tier, custom web experience',
+      title: 'Premium Web Design Package',
+      subtitle: 'Best For – Established businesses, large organizations, or brands with competitive online goals and custom project scope.',
       price: 'from $5,000',
+      badgeLabel: 'Custom · Inbound Only',
       features: [
-        'Design & Customization - Ofers a fully bespoke, custom-tailored design built entirely around the brand, utilizing advanced layouts, custom animations, and interactive elements.',
-        'Scope & Pages - Covers comprehensive, large-scale sites of 20+ pages. Mobile responsive design features.',
-        'Core Features - Includes a full-featured e-commerce storefront with extensive product catalogs, advanced/in-depth SEO, and professional content creation assistance (like writing and photography).',
-        'Revisions & Support - ongoing maintenance, dedicated support, and unlimited rounds of revisions.'
+        'Design & Customization – Offers a fully bespoke, custom-tailored design built entirely around the brand, utilizing advanced layouts, custom animations, and interactive elements.',
+        'Scope & Pages – Covers comprehensive, large-scale sites of 20+ pages with full mobile responsive features.',
+        'Core Features – Includes a full-featured e-commerce storefront with extensive product catalogs, in-depth SEO, and professional content creation assistance (writing and photography).',
+        'Revisions & Support – Ongoing maintenance, dedicated support, and unlimited rounds of revisions.'
       ]
     },
     {
       id: 'growth-maintenance',
       title: 'Full-Service Growth & Maintenance Package',
-      subtitle: 'Best For – Established businesses, busy entrepreneurs, and growing brands who want a completely hands-off solution for their website upkeep, continuous high-quality content, and active social media marketing.',
+      subtitle: 'Offered to Every Client – A completely hands-off monthly plan for website upkeep, fresh content, and active social media marketing.',
       price: 'from $299 / month',
+      badgeLabel: 'Add to Any Build · Monthly Plan',
       features: [
         'Ongoing Maintenance & Security – Includes regular software updates, weekly automatic backups, 24/7 security monitoring, and uptime checks to keep your website safe and running smoothly.',
         'Professional Content Creation – Continuous monthly content generation, including 2–4 fully written blog posts, refreshed website copy, or updated product descriptions to keep visitors engaged and boost search visibility.',

@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
       {/* Brand Logo */}
       <a
         href="#"
-        className="font-display text-xl font-bold tracking-widest flex items-center transition-opacity hover:opacity-80"
+        className="font-display text-xl font-bold tracking-widest flex items-center transition-opacity hover:opacity-80 whitespace-nowrap shrink-0"
         aria-label={`${content.hero?.title || 'InterWebs41'} Homepage`}
       >
         <span>{content.hero?.title || 'InterWebs41'}</span>
@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
           <a
             key={link.name}
             href={link.href}
-            className="text-sm font-light text-[var(--text-muted)] hover:text-[var(--text)] transition-colors relative group py-1"
+            className="text-sm font-light text-[var(--text-muted)] hover:text-[var(--text)] transition-colors relative group py-1 whitespace-nowrap shrink-0"
           >
             {link.name}
             <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[var(--accent)] transition-all duration-300 group-hover:w-full" />
@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
       </div>
 
       {/* Action Buttons & Theme Toggle */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 shrink-0">
         {/* Theme Toggle Button */}
         <button
           onClick={onToggleTheme}
@@ -78,19 +78,19 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
           )}
         </button>
 
-        {/* CTA Button */}
+        {/* Primary Booking CTA Button */}
         <a
           href="#contact"
-          className="hidden sm:inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[var(--bg)] bg-[var(--accent)] px-4 py-2.5 rounded-full hover:shadow-[0_0_20px_var(--accent-glow)] transition-all duration-300 hover:-translate-y-0.5"
+          className="hidden sm:inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[var(--bg)] bg-[var(--accent)] px-4 py-2.5 rounded-full hover:shadow-[0_0_20px_var(--accent-glow)] transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
         >
-          <span>Start Project</span>
+          <span>Book a Call</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </a>
 
         {/* Hamburger Menu Toggle Button (Visible on ALL screens) */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="flex items-center gap-2 p-2.5 rounded-full border border-[var(--glass-border)] bg-[var(--glass)] hover:border-[var(--accent)] text-[var(--text)] transition-all duration-300 hover:scale-105"
+          className="flex items-center gap-2 p-2.5 rounded-full border border-[var(--glass-border)] bg-[var(--glass)] hover:border-[var(--accent)] text-[var(--text)] transition-all duration-300 hover:scale-105 shrink-0"
           aria-label="Toggle navigation menu"
           title="Navigation Menu"
         >
@@ -133,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
                   { num: '04', name: 'Work & Portfolio', href: '#work' },
                   { num: '05', name: 'Development Process', href: '#process' },
                   { num: '06', name: 'Pricing Packages', href: '#pricing' },
-                  { num: '07', name: 'Contact & Inquiry', href: '#contact' },
+                  { num: '07', name: 'Book a Call', href: '#contact' },
                 ].map((item) => (
                   <a
                     key={item.name}
@@ -159,9 +159,9 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[var(--accent)] text-[#060606] font-mono text-xs font-bold uppercase tracking-wider shadow-lg hover:shadow-[0_0_20px_var(--accent-glow)] transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[var(--accent)] text-[#060606] font-mono text-xs font-bold uppercase tracking-wider shadow-lg hover:shadow-[0_0_20px_var(--accent-glow)] transition-all whitespace-nowrap shrink-0"
               >
-                <span>Start Your Project</span>
+                <span>Book a Discovery Call</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 

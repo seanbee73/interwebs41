@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
             {content.hero?.title || 'InterWebs41'}<span className="text-[var(--accent)] font-extrabold text-2xl">.</span>
           </a>
           <p className="text-xs font-mono text-[var(--text-muted)] mt-2">
-            {content.hero?.title || 'InterWebs41'} — {content.hero?.studioBadge || 'AI Web Development Studio'}
+            {content.hero?.title || 'InterWebs41'} — {content.hero?.studioBadge || 'Conversion-First Web Studio'}
           </p>
           <p className="text-xs text-[var(--text-dim)] mt-1 max-w-sm font-light leading-relaxed">
             Crafting digital strategy, intuitive UI/UX design, performant web development, and cohesive brand identities.
@@ -49,7 +49,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a href="#contact" className="text-[var(--text-dim)] hover:text-[var(--accent)] transition-colors">
-                  Contact
+                  Book a Call
                 </a>
               </li>
             </ul>
@@ -92,7 +92,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://www.threads.net/@interwebs41"
+                  href="https://www.threads.com/@interwebs41"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[var(--text-dim)] hover:text-[var(--accent)] transition-colors"
@@ -113,7 +113,7 @@ export const Footer: React.FC = () => {
       <div className="container-custom mt-12 pt-6 border-t border-[var(--glass-border)] flex flex-col sm:flex-row justify-between items-center text-xs font-mono text-[var(--text-dim)] gap-3">
         <span>© {new Date().getFullYear()} {content.hero?.title || 'InterWebs41'}. All rights reserved.</span>
         <div className="flex items-center gap-4">
-          <span>Crafted with passion &amp; modern AI website building technologies</span>
+          <span>Crafted for speed, clarity &amp; booked client growth</span>
           <button
             onClick={() => setIsAdminOpen(true)}
             className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors flex items-center gap-1 font-mono text-[11px]"

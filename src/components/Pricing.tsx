@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Camera, Mail, Phone, Link as LinkIcon, Check, ArrowRight } from 'lucide-react';
+import { Briefcase, Mail, Phone, Link as LinkIcon, Check, ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 
 interface PricingProps {
@@ -11,10 +11,10 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackage }) => {
   const pricingPackages = content.pricing || [];
   const contactInfo = content.contactInfo || { email: 'interwebs41@gmail.com', phone: '647-894-6964' };
 
-  const [selectedPackageId, setSelectedPackageId] = useState<string>(pricingPackages[1]?.id || 'classic');
+  const [selectedPackageId, setSelectedPackageId] = useState<string>(pricingPackages[0]?.id || 'essentials');
 
   const handleApplyPackage = (title: string, priceStr: string) => {
-    const numPrice = parseInt(priceStr.replace(/[^0-9]/g, '')) || 750;
+    const numPrice = parseInt(priceStr.replace(/[^0-9]/g, '')) || 1000;
     onSelectPackage(`${title} (${priceStr})`, numPrice);
 
     const contactSection = document.getElementById('contact');
@@ -30,7 +30,7 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackage }) => {
         Pricing &amp; Investment
       </h2>
       <p className="text-base sm:text-lg text-[var(--text-muted)] mb-8 max-w-2xl font-light">
-        Transparent investment options designed for exceptional digital experiences and media production. All prices are in Canadian Dollars.
+        Transparent investment options built to turn website visitors into booked calls and appointments. All prices are in Canadian Dollars.
       </p>
 
       {/* Direct Contact Bar */}
@@ -59,32 +59,42 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackage }) => {
         </a>
       </div>
 
-      {/* Pricing Grid */}
+      {/* Pricing Grid — Leads with Basic ($1,000) */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-        {pricingPackages.map((pkg) => {
+        {pricingPackages.map((pkg, idx) => {
+          const isLeadOffer = pkg.id === 'essentials' || idx === 0;
           const isSelected = selectedPackageId === pkg.id;
+          const kickerText =
+            pkg.badgeLabel ||
+            (isLeadOffer
+              ? 'Start Here · Launch in 7 Days'
+              : pkg.id === 'classic'
+              ? 'Upsell · Shop & SEO Growth'
+              : pkg.id === 'bespoke'
+              ? 'Custom · Inbound Only'
+              : 'Add to Any Build · Monthly Plan');
+
           return (
             <div
               key={pkg.id}
               onClick={() => setSelectedPackageId(pkg.id)}
               className={`glass-card p-6 sm:p-7 rounded-2xl cursor-pointer transition-all duration-300 relative overflow-hidden flex flex-col justify-between ${
-                pkg.isPopular
+                isLeadOffer
                   ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]/40 bg-[var(--accent)]/5 shadow-[0_0_30px_rgba(59,130,246,0.08)]'
+                  : isSelected
+                  ? 'border-[var(--accent)]/60'
                   : 'hover:border-[var(--glass-border)]'
               }`}
             >
-              {pkg.isPopular && (
-                <div className="absolute top-4 right-4 bg-[var(--accent)] text-[#060606] text-[10px] font-bold font-mono uppercase px-3 py-1 rounded-full shadow-md">
-                  Most Popular
-                </div>
-              )}
-
               <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] mb-2">
+                  {kickerText}
+                </div>
                 <div className="flex items-center gap-2.5 mb-2">
-                  <Camera className="w-5 h-5 text-[var(--accent)] shrink-0" />
+                  <Briefcase className="w-5 h-5 text-[var(--accent)] shrink-0" />
                   <h3 className="font-display text-xl font-bold text-[var(--text)] leading-snug">{pkg.title}</h3>
                 </div>
-                <p className="text-xs text-[var(--text-muted)] font-light min-h-[48px] mb-4 leading-relaxed">
+                <p className="text-xs text-[var(--text-muted)] font-light min-h-[54px] mb-4 leading-relaxed">
                   {pkg.subtitle}
                 </p>
 
@@ -99,7 +109,7 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackage }) => {
 
                     return (
                       <div className="flex flex-col">
-                        <span className="font-display text-3xl font-extrabold text-[var(--accent)] flex flex-wrap items-baseline gap-1.5">
+                        <span className="font-display text-3xl font-extrabold text-[var(--accent)] flex flex-wrap items-baseline gap-1.5 tabular-nums">
                           {isFrom && (
                             <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                               FROM
@@ -114,7 +124,12 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackage }) => {
                         </span>
                         {pkg.id === 'growth-maintenance' && (
                           <span className="text-[11px] font-mono text-[var(--text-dim)] mt-1">
-                            Retainer-Based Pricing
+                            Offered to every client · Retainer
+                          </span>
+                        )}
+                        {isLeadOffer && (
+                          <span className="text-[11px] font-mono text-[var(--text-dim)] mt-1">
+                            Lead package · Launch in 7 Days
                           </span>
                         )}
                       </div>
@@ -123,11 +138,11 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackage }) => {
                 </div>
 
                 <ul className="space-y-3 text-xs text-[var(--text)] font-light mb-8">
-                  {pkg.features.map((feat, idx) => {
+                  {pkg.features.map((feat, fIdx) => {
                     const cleanFeat = feat.replace(/^\\\([✓\w]+\\\)\s*/, '').replace(/^✓\s*/, '');
                     const parts = cleanFeat.split(/\s+[–—\-]\s+/);
                     return (
-                      <li key={idx} className="flex items-start gap-2.5">
+                      <li key={fIdx} className="flex items-start gap-2.5">
                         <Check className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
                         <span className="leading-relaxed">
                           {parts.length > 1 ? (
@@ -146,17 +161,18 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackage }) => {
               </div>
 
               <button
+                type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleApplyPackage(pkg.title, pkg.price);
                 }}
-                className={`w-full py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
-                  pkg.isPopular
+                className={`w-full py-3 px-4 rounded-full text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+                  isLeadOffer
                     ? 'bg-[var(--accent)] text-[#060606] shadow-lg hover:shadow-[0_0_20px_var(--accent-glow)]'
                     : 'bg-[var(--glass)] border border-[var(--glass-border)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
                 }`}
               >
-                <span>Select Package</span>
+                <span>{isLeadOffer ? 'Start with Basic' : 'Select Package'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

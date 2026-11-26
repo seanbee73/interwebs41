@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 import gsap from 'gsap';
 import { useSiteContent } from '../context/SiteContentContext';
 
@@ -144,13 +144,12 @@ export const Hero: React.FC = () => {
   return (
     <section id="hero" className="relative min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20 pb-12 z-10">
       <div className="w-full max-w-5xl mx-auto flex flex-col items-center hero-glass-panel p-6 sm:p-10 md:p-14 rounded-3xl overflow-hidden">
-        {/* Pill Tag */}
+        {/* Clean Unboxed Kicker */}
         <div
           ref={tagRef}
-          className="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-[0.25em] uppercase text-[var(--accent)] px-4 py-1.5 rounded-full bg-[var(--bg)]/60 border border-[var(--accent)]/20 backdrop-blur-md mb-6 shadow-sm"
+          className="text-xs font-mono font-medium tracking-[0.22em] uppercase text-[var(--accent)] mb-5"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
-          <span>{content.hero?.studioBadge || 'AI Web Development Studio'}</span>
+          <span>{content.hero?.studioBadge || 'Conversion-First Web Studio'}</span>
         </div>
 
         {/* Hero Title with Interactive Data Scramble */}
@@ -185,25 +184,20 @@ export const Hero: React.FC = () => {
         {/* Hero Subtitle */}
         <p
           ref={subRef}
-          className="text-lg sm:text-xl md:text-2xl text-[var(--text)] font-normal max-w-2xl mt-6 leading-relaxed drop-shadow-md text-stroke-subtle"
+          className="text-lg sm:text-xl md:text-2xl text-[var(--text)] font-normal max-w-2xl mt-6 leading-relaxed drop-shadow-md text-stroke-subtle text-balance"
         >
-          {content.hero?.subtitle}
+          {content.hero?.subtitle ||
+            'Websites Built to Turn Local Visitors Into Booked Appointments & Phone Calls — Launched in 7 Days.'}
         </p>
 
-        {/* Action Buttons */}
-        <div ref={actionsRef} className="flex flex-col sm:flex-row items-center gap-4 mt-10">
-          <a
-            href="#work"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-display text-sm font-semibold tracking-wider uppercase text-[var(--bg)] bg-[var(--accent)] px-8 py-3.5 rounded-full shadow-lg hover:shadow-[0_0_30px_var(--accent-glow)] transition-all duration-300 hover:-translate-y-1"
-          >
-            <span>{content.hero?.secondaryCtaText || 'Explore Capabilities'}</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
+        {/* Single Booking Button */}
+        <div ref={actionsRef} className="mt-10 flex justify-center">
           <a
             href="#contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-display text-sm font-semibold tracking-wider uppercase text-[var(--text)] border border-[var(--glass-border)] bg-[var(--glass)] px-8 py-3.5 rounded-full backdrop-blur-md hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-300 hover:-translate-y-1"
+            className="inline-flex items-center justify-center gap-2.5 font-display text-sm font-semibold tracking-wider uppercase text-[var(--bg)] bg-[var(--accent)] px-8 py-4 rounded-full shadow-lg hover:shadow-[0_0_30px_var(--accent-glow)] transition-all duration-300 hover:-translate-y-1 whitespace-nowrap shrink-0"
           >
-            <span>{content.hero?.primaryCtaText || 'Start Project'}</span>
+            <Calendar className="w-4 h-4 shrink-0" />
+            <span>{content.hero?.primaryCtaText || 'Book a Discovery Call'}</span>
           </a>
         </div>
       </div>

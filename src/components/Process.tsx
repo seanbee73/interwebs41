@@ -54,7 +54,7 @@ const ProcessStepCard: React.FC<ProcessStepCardProps> = ({ step }) => {
     <div
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="glass-card p-6 sm:p-8 border-l-2 border-l-[var(--glass-border)] hover:border-l-[var(--accent)] transition-all duration-300 group rounded-2xl"
+      className="glass-card p-6 sm:p-8 border border-[var(--glass-border)] hover:border-[var(--accent)] transition-all duration-300 group rounded-2xl"
     >
       <span className="font-display text-3xl font-extrabold text-[var(--accent)] opacity-30 group-hover:opacity-100 transition-opacity block mb-4 font-mono">
         {step.num}

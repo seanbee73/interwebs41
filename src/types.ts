@@ -19,6 +19,7 @@ export interface ProjectItem {
   year: string;
   link: string;
   tags: string[];
+  outcome?: string;
   tall?: boolean;
 }
 
@@ -29,6 +30,7 @@ export interface PricingPackage {
   price: string;
   features: string[];
   isPopular?: boolean;
+  badgeLabel?: string;
 }
 
 export interface ContactFormData {

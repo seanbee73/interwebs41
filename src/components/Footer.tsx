@@ -4,7 +4,7 @@ import { useSiteContent } from '../context/SiteContentContext';
 
 export const Footer: React.FC = () => {
   const { content, setIsAdminOpen } = useSiteContent();
-  const contactInfo = content.contactInfo || { email: 'interwebs41@gmail.com' };
+  const contactInfo = content.contactInfo || { email: 'admin@interwebs41.com' };
 
   return (
     <footer className="relative z-10 bg-[var(--bg-alt)] border-t border-[var(--glass-border)] py-12 px-5 sm:px-8">

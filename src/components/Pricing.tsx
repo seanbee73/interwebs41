@@ -9,7 +9,7 @@ interface PricingProps {
 export const Pricing: React.FC<PricingProps> = ({ onSelectPackage }) => {
   const { content } = useSiteContent();
   const pricingPackages = content.pricing || [];
-  const contactInfo = content.contactInfo || { email: 'interwebs41@gmail.com', phone: '647-894-6964' };
+  const contactInfo = content.contactInfo || { email: 'admin@interwebs41.com', phone: '647-894-6964' };
 
   const [selectedPackageId, setSelectedPackageId] = useState<string>(pricingPackages[0]?.id || 'essentials');
 

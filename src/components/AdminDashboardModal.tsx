@@ -392,7 +392,7 @@ export const AdminDashboardModal: React.FC = () => {
 
                           <div className="flex items-center gap-2 shrink-0">
                             <a
-                              href={`mailto:interwebs41@gmail.com?subject=${encodeURIComponent(`Re: [InterWebs41 Inquiry] ${sub.service} - ${sub.name}`)}&body=${encodeURIComponent(`Hi ${sub.name},\n\nThank you for reaching out to InterWebs41 regarding ${sub.service}.\n\n`)}`}
+                              href={`mailto:admin@interwebs41.com?subject=${encodeURIComponent(`Re: [InterWebs41 Inquiry] ${sub.service} - ${sub.name}`)}&body=${encodeURIComponent(`Hi ${sub.name},\n\nThank you for reaching out to InterWebs41 regarding ${sub.service}.\n\n`)}`}
                               onClick={() => updateSubmissionStatus(sub.id, 'replied')}
                               target="_blank"
                               rel="noreferrer"
@@ -1011,7 +1011,7 @@ export const AdminDashboardModal: React.FC = () => {
 
             <div className="flex justify-end gap-2 pt-2">
               <a
-                href={`mailto:interwebs41@gmail.com?subject=${encodeURIComponent(`Re: [InterWebs41 Inquiry] ${selectedSubmission.service} - ${selectedSubmission.name}`)}&body=${encodeURIComponent(`Hi ${selectedSubmission.name},\n\nThank you for reaching out to InterWebs41 regarding ${selectedSubmission.service}.\n\n`)}`}
+                href={`mailto:admin@interwebs41.com?subject=${encodeURIComponent(`Re: [InterWebs41 Inquiry] ${selectedSubmission.service} - ${selectedSubmission.name}`)}&body=${encodeURIComponent(`Hi ${selectedSubmission.name},\n\nThank you for reaching out to InterWebs41 regarding ${selectedSubmission.service}.\n\n`)}`}
                 onClick={() => {
                   updateSubmissionStatus(selectedSubmission.id, 'replied');
                   setSelectedSubmissionId(null);

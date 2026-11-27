@@ -9,7 +9,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     secondaryCtaText: 'Book a Discovery Call'
   },
   contactInfo: {
-    email: 'interwebs41@gmail.com',
+    email: 'admin@interwebs41.com',
     phone: '647-894-6964',
     address: 'Toronto, Ontario / Remote Worldwide',
     location: 'Toronto, Ontario, Canada'
